@@ -87,7 +87,45 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .ver{color:var(--mute);font-size:.72rem}
 
 /* ===== Giocatori ===== */
-.addrow{display:grid;grid-template-columns:62px 1fr 56px;gap:10px}
+.addrow{display:grid;grid-template-columns:56px 56px minmax(0,1fr) 56px;gap:8px}
+.phbtn{width:56px;height:56px;border-radius:50%;border:3px solid var(--k);background:var(--paper);box-shadow:3px 3px 0 var(--k);font-size:24px;display:grid;place-items:center;overflow:hidden;padding:0}
+.phbtn img{width:100%;height:100%;object-fit:cover;display:block}
+.phline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px 0 -4px;color:var(--mute)}
+.phline small{font-weight:700}
+img.ph{width:1.15em;height:1.15em;border-radius:50%;object-fit:cover;vertical-align:-.2em;border:max(2px,.05em) solid #141414;background:#f4ecda;display:inline-block}
+.seat i img.ph{width:100%;height:100%;border:0;vertical-align:top}
+.cover .emo img.ph{border-width:6px;box-shadow:8px 8px 0 #141414}
+.rvcard .e img.ph{width:1.25em;height:1.25em}
+.roster{display:flex;flex-wrap:wrap;gap:8px}
+.rch.on{background:var(--gold);color:#141414}
+.rch.on .radd{color:#141414}
+.no{font:900 .78rem var(--disp);font-style:normal;min-width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;background:#141414;color:#fff;flex:none}
+.ordhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.ordhead h3{margin:0}.ordhead .btn{min-height:40px;padding:4px 12px;font-size:.88rem}
+.rch{display:inline-flex;align-items:stretch;border:2.5px solid var(--k);border-radius:99px;background:var(--paper2);box-shadow:3px 3px 0 var(--k);overflow:hidden}
+.radd{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 6px 4px 8px;font:800 .82rem var(--disp);color:var(--ink)}
+.radd .e{font-size:22px;line-height:1}
+.rdel{width:36px;border-left:2px dashed color-mix(in srgb,var(--k) 30%,transparent);font-size:.8rem;color:var(--ink)}
+.sh4{margin:18px 0 10px;font:800 .8rem var(--disp);text-transform:uppercase;letter-spacing:.06em;color:var(--red)}
+.trophs{display:grid;gap:10px}
+.troph{display:flex;gap:10px;align-items:center;padding:8px 10px;border:2.5px solid var(--k);border-radius:16px;background:var(--paper2)}
+.troph:nth-child(odd){transform:rotate(-.6deg)}.troph:nth-child(even){transform:rotate(.6deg)}
+.troph .te{font-size:34px;line-height:1}
+.troph .tt{display:grid;flex:1}.troph b{font:800 .9rem var(--disp)}
+.troph .tw{font-weight:700;font-size:.92rem}.troph .tw .e{font-size:1.1rem;margin-right:3px}
+.rank .e{font-size:1.25rem;line-height:1}
+.postcard{display:block;width:100%;max-width:300px;margin:0 auto;border:3px solid var(--k);border-radius:16px;box-shadow:6px 6px 0 var(--k)}
+.hcard{display:grid;gap:10px;padding:14px}
+.hhead{display:flex;align-items:center;gap:8px}.hdate{flex:1;font-weight:700;font-size:.9rem;text-transform:capitalize}
+.hdel{width:44px;height:44px;border-radius:12px;border:2.5px solid var(--k);background:var(--paper2);font-size:1.1rem}
+.hwin{justify-self:start;font:800 .85rem var(--disp);color:#141414;border:2.5px solid #141414;border-radius:99px;padding:4px 12px;transform:rotate(-2deg)}
+.hwin.civ{background:var(--c4)}.hwin.imp{background:var(--c5)}.hwin.ms{background:var(--gold)}
+.hpair{display:flex;gap:8px;flex-wrap:wrap}.hpair span{font:900 .95rem var(--disp);text-transform:uppercase;color:#141414;border:2.5px solid #141414;border-radius:12px;padding:4px 10px}
+.hpair .c{background:var(--c4)}.hpair .i{background:var(--c5)}
+.hps{display:flex;flex-wrap:wrap;gap:6px}
+.hps>span{display:inline-flex;align-items:center;gap:4px;font-weight:700;font-size:.8rem;color:#141414;border:2px solid #141414;border-radius:99px;padding:2px 8px 2px 4px}
+.hps .c{background:var(--c4)}.hps .i{background:var(--c5)}.hps .m{background:#fff}
+.hps .e{font-size:1.1rem;line-height:1}.hps u{text-decoration:none;font-weight:800}
+[data-skin=natale] .hwin.civ,[data-skin=natale] .hpair .c,[data-skin=natale] .hps .c{background:#22d391}
 .inp{min-height:56px;padding:8px 14px;border-radius:14px;border:3px solid var(--k);background:var(--paper);color:var(--ink);font-size:18px;font-weight:700;width:100%}
 .inp::placeholder{color:color-mix(in srgb,var(--ink) 40%,transparent);font-weight:500}
 .inp.emo{text-align:center;padding:0;font-size:28px}
@@ -96,11 +134,11 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation;user-se
 .emos button{width:46px;height:46px;border-radius:50%;font-size:24px;background:var(--paper);border:2.5px solid var(--k);box-shadow:3px 3px 0 var(--k)}
 .emos button.on{background:var(--gold)}
 .plist{display:grid;gap:10px;list-style:none;margin:0;padding:0}
-.prow{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;background:var(--paper);color:var(--ink);border:3px solid var(--k);border-radius:18px;box-shadow:4px 4px 0 var(--k)}
+.prow{display:flex;align-items:center;gap:7px;padding:8px 8px 8px 10px;background:var(--paper);color:var(--ink);border:3px solid var(--k);border-radius:18px;box-shadow:4px 4px 0 var(--k)}
 .prow:nth-child(odd){transform:rotate(-.6deg)}.prow:nth-child(even){transform:rotate(.5deg)}
-.prow .e{font-size:28px;line-height:1;width:36px;text-align:center}
-.prow b{flex:1;font:800 1rem var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.prow button{width:40px;height:40px;border-radius:12px;border:2.5px solid var(--k);background:var(--paper2);font-size:1rem;color:var(--ink);flex:none}
+.prow .e{font-size:26px;line-height:1;width:32px;text-align:center}
+.prow .pn{flex:1;width:auto;height:auto;min-height:40px;border:0;background:none;text-align:left;padding:0 2px;font:800 1rem var(--disp);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow button{width:38px;height:40px;border-radius:12px;border:2.5px solid var(--k);background:var(--paper2);font-size:1rem;color:var(--ink);flex:none}
 .prow button:disabled{opacity:.3}
 .empty{text-align:center;color:var(--mute);font-weight:700;padding:22px 10px}
 
@@ -307,7 +345,7 @@ details.more[open] summary::after{content:"－"}
 <script src="words.js"></script>
 <script>
 {
-const VERSION = "2026.12.18.1920";
+const VERSION = "2026.12.18.1945";
 const CACHE = "mrsvale-v1";
 const CORE = ["./", "index.html", "words.js", "svale.webp", "volto2.webp", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 const $ = s => document.querySelector(s);
@@ -340,6 +378,32 @@ let P = LS.get('players', []);          // [{id,name,emo}]
 let G = LS.get('game', null);            // partita in corso
 const UI = {view: 'home', priv: 'pass', paused: false, timerOn: false, forgot: null, sel: null, edit: null, celebrate: false, tos: []};
 const saveP = () => LS.set('players', P);
+/* ultimi giocatori, foto stile giornale, storico delle partite */
+let PEOPLE = LS.get('people', []);       // [{id,name,emo,last}] chi ha giocato su questo telefono
+let PH = LS.get('photos', {});           // id -> foto a retino (jpeg piccolo)
+for (const k in PH) if (!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(PH[k])) delete PH[k];
+let HIST = LS.get('hist', []);           // partite finite, dalla più vecchia
+const savePeople = () => LS.set('people', PEOPLE), savePH = () => LS.set('photos', PH), saveH = () => LS.set('hist', HIST);
+function remember(p){ PEOPLE = PEOPLE.filter(x => x.id !== p.id); PEOPLE.unshift({id: p.id, name: p.name, emo: p.emo, last: Date.now()}); savePeople() }
+P.forEach(p => { if (!PEOPLE.some(x => x.id === p.id)) PEOPLE.push({id: p.id, name: p.name, emo: p.emo, last: 0}) }); savePeople();
+LS.del('scores');
+function night(){ let n = LS.get('night', null); if (!n) { n = uid(); LS.set('night', n) } return n }
+const nightGames = () => HIST.filter(h => h.night === night());
+function standings(){ const m = {}; for (const h of nightGames()) for (const p of h.ps) { const s = m[p.id] || (m[p.id] = {id: p.id, p: 0, g: 0}); s.name = p.name; s.emo = p.emo; s.p += h.gain[p.id] || 0; s.g++ } return Object.values(m).sort((a, b) => b.p - a.p || a.name.localeCompare(b.name)) }
+/* faccia del giocatore: la sua foto a retino, se c'è, altrimenti l'emoji */
+function fc(p){ const u = p && PH[p.id]; return u ? `<img class="ph" src="${esc(u)}" alt="">` : esc(p ? p.emo : '❓') }
+/* selfie -> ritaglio di giornale: quadrato, bianco e nero, puntini del retino */
+function halftone(file){ return new Promise((res, rej) => { const url = URL.createObjectURL(file), im = new Image();
+  im.onload = () => { URL.revokeObjectURL(url); try {
+    const W = im.naturalWidth, H = im.naturalHeight, m = Math.min(W, H), sx = (W - m) / 2, sy = Math.max(0, (H - m) * .3), N = 56, S = 224, cell = S / N;
+    const t = document.createElement('canvas'); t.width = t.height = N; const tx = t.getContext('2d', {willReadFrequently: true}); tx.drawImage(im, sx, sy, m, m, 0, 0, N, N);
+    const d = tx.getImageData(0, 0, N, N).data, L = []; for (let i = 0; i < d.length; i += 4) L.push(.299 * d[i] + .587 * d[i + 1] + .114 * d[i + 2]);
+    const so = L.slice().sort((a, b) => a - b), lo = so[Math.floor(so.length * .03)], hi = so[Math.floor(so.length * .97)] || 255;
+    const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'); x.fillStyle = '#f4ecda'; x.fillRect(0, 0, S, S); x.fillStyle = '#141414';
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const v = Math.min(1, Math.max(0, (L[j * N + i] - lo) / Math.max(1, hi - lo))), dk = Math.pow(1 - v, 1.15), r = cell * .74 * Math.sqrt(dk);
+      if (r > .35) { x.beginPath(); x.arc(i * cell + cell / 2 + (j % 2 ? cell / 2 : 0), j * cell + cell / 2, r, 0, 7); x.fill() } }
+    res(c.toDataURL('image/jpeg', .8)) } catch (e) { rej(e) } };
+  im.onerror = () => { URL.revokeObjectURL(url); rej(new Error('foto')) }; im.src = url }) }
 const saveG = () => G ? LS.set('game', G) : LS.del('game');
 
 /* emoji libera: un solo simbolo grafico, scelto dalla tastiera del telefono */
@@ -464,14 +528,14 @@ function go(v){ UI.view = v; render() }
 function render(){
   clearTos(); UI.timerOn = false; UI.hideSecret = null;
   const key = UI.view + (UI.view === 'game' && G ? G.phase + UI.priv + (G.ci || 0) + (UI.forgot || '') : ''); if (key !== UI.key) { UI.key = key; scrollTo(0, 0) }
-  ({home: vHome, players: vPlayers, setup: vSetup, resume: vResume, game: vGame})[UI.view]();
+  app.onclick = null; ({home: vHome, players: vPlayers, setup: vSetup, resume: vResume, game: vGame, hist: vHist})[UI.view]();
   wake(UI.view === 'game' && G && G.phase !== 'end');
 }
 const pOf = id => G.ps.find(p => p.id === id) || {name: '?', emo: '❓'};
 const COV = ['#ffd23f', '#22d391', '#ff6fd8', '#6f9dff', '#ff7a5c', '#b9f25a', '#c9a6ff'];
 function cover(o){ // schermata di passaggio a colore pieno
   app.innerHTML = `<section class="cover" style="--cv:${o.color || COV[0]}">${o.prog ? `<div class="prog">${esc(o.prog)}</div>` : ''}
-    <div class="lbl">${esc(o.label)}</div>${o.emo ? `<div class="emo">${esc(o.emo)}</div>` : ''}${o.name ? `<div class="name">${esc(o.name)}</div>` : ''}${o.sub ? `<p class="sub">${esc(o.sub)}</p>` : ''}
+    <div class="lbl">${esc(o.label)}</div>${o.fc || o.emo ? `<div class="emo">${o.fc || esc(o.emo)}</div>` : ''}${o.name ? `<div class="name">${esc(o.name)}</div>` : ''}${o.sub ? `<p class="sub">${esc(o.sub)}</p>` : ''}
     <button class="btn big" id="cvOk">${esc(o.ok)}</button>${o.alt ? `<button class="linky" id="cvAlt">${esc(o.alt)}</button>` : ''}</section>`;
   $('#cvOk').onclick = o.onOk; if (o.alt) $('#cvAlt').onclick = o.onAlt;
 }
@@ -483,17 +547,95 @@ function vHome(){
     <div class="hometop"><button class="iconbtn" id="hSet" aria-label="Opzioni">⚙️</button></div>
     <div class="kicker">Il gioco di</div>
     <h1 class="title" aria-label="Mr. Svale"><span class="ransom r-mr" aria-hidden="true"><span>M</span><span>R</span><span>.</span></span><span class="ransom r-sv" aria-hidden="true"><span>S${HAT}</span><span>V</span><span>A</span><span>L</span><span>E</span></span></h1>
-    <p class="tag">Parole segrete, bluff e un solo telefono che gira.</p>
+    <p class="tag">Uno non sa la parola. Gli altri fingono di saperla meglio.</p>
     ${faces()}
     <div class="foot"><button class="btn pri big" id="hNew">Nuova partita</button>
-    <div class="links"><button class="linky" id="hHow">Come si gioca?</button><button class="linky" id="hRank">Classifica</button></div>
+    <div class="links"><button class="linky" id="hHow">Come si gioca?</button><button class="linky" id="hRank">Classifica</button><button class="linky" id="hHist">Storico</button></div>
     <small class="ver">v${VERSION}</small></div></section>`;
   $('#hNew').onclick = () => { ac(); go('players') };
-  $('#hHow').onclick = howTo; $('#hRank').onclick = rankSheet; $('#hSet').onclick = optSheet;
+  $('#hHow').onclick = howTo; $('#hRank').onclick = rankSheet; $('#hHist').onclick = () => go('hist'); $('#hSet').onclick = optSheet;
   setTimeout(checkVersion, 1500);
 }
-function rankRows(){ const sc = LS.get('scores', {}), rows = Object.values(sc).sort((a, b) => b.p - a.p); if (!rows.length) return '<p class="empty" style="color:inherit">Ancora nessun punto: giocate!</p>'; return '<div class="rank">' + rows.map((r, i) => `<div><i>${i + 1}°</i><span>${esc(r.e)}</span><b>${esc(r.n)}</b><u>${r.p}</u></div>`).join('') + '</div>' }
-function rankSheet(){ openSheet(`<h3>Classifica della serata</h3>${rankRows()}<div class="acts"><button class="btn" id="rkZ">Azzera</button><button class="btn pri" id="rkOk">Chiudi</button></div>`, sh => { sh.querySelector('#rkOk').onclick = closeSheet; sh.querySelector('#rkZ').onclick = async () => { if (await ask('Azzerare la classifica?', 'I punti della serata tornano a zero.', 'Azzera')) { LS.set('scores', {}); toast('Classifica azzerata') } } }) }
+function rankRows(){ const rows = standings(); if (!rows.length) return '<p class="empty" style="color:inherit">Ancora nessun punto stasera: giocate!</p>'; return '<div class="rank">' + rows.map((r, i) => `<div><i>${i + 1}°</i><span class="e">${fc(r)}</span><b>${esc(r.name)}</b><u>${r.p}</u></div>`).join('') + '</div>' }
+/* trofei della serata, calcolati dallo storico */
+const TROPHIES = [['liar', '🏆', 'Bugiardo d\'oro', 'giro sopravvissuto da impostore|giri sopravvissuti da impostore'], ['hat', '🎩', 'Cappello magico', 'parola indovinata da Mr. Svale|parole indovinate da Mr. Svale'], ['hawk', '🦅', 'Occhio di falco', 'voto segreto su un impostore|voti segreti su un impostore'], ['lamb', '🐑', 'Agnello sacrificale', 'volta fuori per primo da civile|volte fuori per primo da civile'], ['para', '🤡', 'Il paranoico', 'voto segreto contro un innocente|voti segreti contro innocenti']];
+function trophies(games){
+  const st = {}, who = {}, g = id => st[id] || (st[id] = {liar: 0, hat: 0, hawk: 0, lamb: 0, para: 0});
+  for (const h of games) { h.ps.forEach(p => who[p.id] = p);
+    for (const p of h.ps) if (h.roles[p.id] !== 'c') g(p.id).liar += h.outAt && h.outAt[p.id] ? h.outAt[p.id] - 1 : h.rounds;
+    const f = h.out[0]; if (f && h.roles[f] === 'c') g(f).lamb++;
+    for (const [, v, t] of h.vlog || []) h.roles[t] === 'c' ? g(v).para++ : g(v).hawk++;
+    if (h.win === 'ms' && h.msw) g(h.msw).hat++ }
+  return TROPHIES.map(([k, e, n, d]) => { const mx = Math.max(0, ...Object.values(st).map(x => x[k])); if (!mx) return null; return {e, n, d: d.split('|')[mx === 1 ? 0 : 1], mx, ws: Object.keys(st).filter(id => st[id][k] === mx).map(id => who[id])} }).filter(Boolean) }
+function trophyHTML(){ const tr = trophies(nightGames()); if (!tr.length) return '<p class="empty" style="color:inherit">I trofei arrivano dopo la prima partita.</p>';
+  return '<div class="trophs">' + tr.map(t => `<div class="troph"><span class="te">${t.e}</span><span class="tt"><b>${esc(t.n)}</b><span class="tw">${t.ws.slice(0, 3).map(p => `<span class="e">${fc(p)}</span>${esc(p.name)}`).join(' · ')}</span><small>${t.mx} ${esc(t.d)}</small></span></div>`).join('') + '</div>' }
+function rankSheet(){ openSheet(`<h3>Classifica della serata</h3>${rankRows()}<h4 class="sh4">Trofei</h4>${trophyHTML()}
+  <div class="menu" style="margin-top:16px"><button class="btn pri" id="rkCard">📸 Cartolina della serata</button><button class="btn" id="rkHist">📜 Storico partite</button><button class="btn" id="rkZ">🌙 Nuova serata (classifica a zero)</button><button class="btn" id="rkOk">Chiudi</button></div>`, sh => {
+    sh.querySelector('#rkOk').onclick = closeSheet; sh.querySelector('#rkCard').onclick = cardSheet; sh.querySelector('#rkHist').onclick = () => { closeSheet(); go('hist') };
+    sh.querySelector('#rkZ').onclick = async () => { if (await ask('Iniziare una nuova serata?', 'Classifica e trofei ripartono da zero. Le partite restano nello storico.', 'Nuova serata')) { LS.set('night', uid()); toast('Nuova serata! 🌙'); if (UI.view !== 'home') render() } } }) }
+/* cartolina 9:16 da mettere nelle storie */
+async function postcard(){
+  const st = standings(), tr = trophies(nightGames());
+  try { await Promise.all(['900 100px Unbounded,sans-serif', '800 40px Unbounded,sans-serif', '700 34px "Space Grotesk"'].map(f => document.fonts.load(f))) } catch (e) {}
+  const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src });
+  const box = (cx, cy, w, h, rot, fill, sh = 10, rad = 0) => { x.save(); x.translate(cx, cy); x.rotate(rot * Math.PI / 180); const rr = (dx, dy) => { x.beginPath(); x.roundRect ? x.roundRect(-w / 2 + dx, -h / 2 + dy, w, h, rad) : x.rect(-w / 2 + dx, -h / 2 + dy, w, h) };
+    x.fillStyle = '#141414'; rr(sh, sh); x.fill(); x.fillStyle = fill; rr(0, 0); x.fill(); x.lineWidth = 6; x.strokeStyle = '#141414'; x.stroke(); x.restore() };
+  const txt = (t, cx, cy, font, col = '#141414', rot = 0, align = 'center') => { x.save(); x.translate(cx, cy); x.rotate(rot * Math.PI / 180); x.font = font; x.fillStyle = col; x.textAlign = align; x.textBaseline = 'middle'; x.fillText(t, 0, 0); x.restore() };
+  const fit = (t, font, max) => { x.font = font; let s = t; while (x.measureText(s).width > max && s.length > 2) s = s.slice(0, -2) + '…'; return s };
+  const face = async (p, cx, cy, r, bg = '#fff') => { x.save(); x.fillStyle = '#141414'; x.beginPath(); x.arc(cx + 8, cy + 8, r, 0, 7); x.fill(); x.fillStyle = bg; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.fill();
+    const im = PH[p.id] && await load(PH[p.id]); if (im) { x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip(); x.drawImage(im, cx - r, cy - r, 2 * r, 2 * r); x.restore() } else txt(p.emo, cx, cy + r * .06, `${Math.round(r * 1.15)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`);
+    x.lineWidth = 6; x.strokeStyle = '#141414'; x.beginPath(); x.arc(cx, cy, r, 0, 7); x.stroke(); x.restore() };
+  x.fillStyle = '#fff4e0'; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(20,20,20,.13)'; for (let yy = 18; yy < H; yy += 36) for (let xx = 18; xx < W; xx += 36) { x.beginPath(); x.arc(xx, yy, 2.6, 0, 7); x.fill() }
+  // testata a ritagli di giornale
+  box(540, 120, 420, 74, -2, '#141414', 0); txt('LA SERATA DI', 540, 122, '800 40px Unbounded,sans-serif', '#fff', -2);
+  const L1 = [['M', '#22d391', -5], ['R', '#fff', 4], ['.', '#ff4d2e', -8]], L2 = [['S', '#ffd23f', -6], ['V', '#141414', 4], ['A', '#ff6fd8', -3], ['L', '#f4ecda', 6], ['E', '#3d7bff', -4]];
+  L1.forEach(([l, f, r], i) => { box(400 + i * 140, 270, 120, 130, r, f); txt(l, 400 + i * 140, 276, '900 92px Unbounded,sans-serif', f === '#ff4d2e' ? '#fff' : '#141414', r) });
+  L2.forEach(([l, f, r], i) => { box(180 + i * 180, 460, 160, 180, r, f); txt(l, 180 + i * 180, 468, (i === 0 ? '900 132px Georgia,serif' : i === 2 ? 'italic 700 140px "Times New Roman",serif' : '900 124px Unbounded,sans-serif'), f === '#141414' || f === '#3d7bff' ? '#fff' : '#141414', r) });
+  const hat = await load('data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80"><ellipse cx="60" cy="62" rx="57" ry="12" fill="#141414"/><path d="M25 60C22 28 36 6 60 6s38 22 35 54z" fill="#141414"/><path d="M25.5 47q34.5 11 69 0l.6 11q-35 11-70.2 0z" fill="#ff4d2e"/></svg>'));
+  if (hat) { x.save(); x.translate(170, 350); x.rotate(-.2); x.drawImage(hat, -85, -60, 170, 113); x.restore() }
+  const d = new Date(), ds = d.toLocaleDateString('it-IT', {weekday: 'long', day: 'numeric', month: 'long'});
+  txt(ds.charAt(0).toUpperCase() + ds.slice(1) + ' · ' + nightGames().length + (nightGames().length === 1 ? ' partita' : ' partite'), 540, 615, '700 36px "Space Grotesk",sans-serif');
+  // podio
+  const pod = [[0, 540, 800, 112, 230], [1, 205, 860, 92, 170], [2, 875, 890, 86, 130]];   // il 1° al centro, più in alto
+  for (const [k, cx, cy, r, h] of pod) { const p = st[k]; if (!p) continue; const top = cy + r + 40;
+    box(cx, top + h / 2, 280, h, 0, ['#ffd23f', '#ff6fd8', '#22d391'][k], 10, 18); txt((k === 0 ? '1°' : k === 1 ? '2°' : '3°'), cx, top + 46, '900 56px Unbounded,sans-serif');
+    txt(p.p + ' pt', cx, top + 104, '800 38px Unbounded,sans-serif'); await face(p, cx, cy, r); txt(fit(p.name, '800 34px Unbounded,sans-serif', 260), cx, cy - r - 34, '800 34px Unbounded,sans-serif') }
+  // trofei
+  let y = 1268; box(540, y, 520, 70, 2, '#141414', 0); txt('I TROFEI', 540, y + 2, '800 40px Unbounded,sans-serif', '#fff', 2); y += 56;
+  for (const t of tr.slice(0, 5)) { box(540, y + 50, 960, 92, 0, '#fff', 8, 20); txt(t.e, 110, y + 52, '64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif');
+    txt(t.n, 170, y + 32, '800 34px Unbounded,sans-serif', '#141414', 0, 'left'); txt(fit(t.ws.map(p => p.name).join(' · ') + ' — ' + t.mx + ' ' + t.d, '700 30px "Space Grotesk",sans-serif', 820), 170, y + 74, '700 30px "Space Grotesk",sans-serif', '#5d564a', 0, 'left'); y += 104 }
+  if (!tr.length) txt('Nessun trofeo… ancora!', 540, y + 30, '700 36px "Space Grotesk",sans-serif');
+  txt('🎩 svale04.github.io/mrsvale', 540, 1870, '700 30px "Space Grotesk",sans-serif', '#5d564a');
+  return new Promise(r => c.toBlob(r, 'image/png'));
+}
+async function cardSheet(){ if (!nightGames().length) return toast('Giocate almeno una partita stasera');
+  openSheet('<h3>📸 Cartolina della serata</h3><p class="empty" style="color:inherit">Preparo la cartolina…</p>');
+  let blob; try { blob = await postcard() } catch (e) { blob = null }
+  if (!blob) { closeSheet(); return toast('Non sono riuscito a creare la cartolina') }
+  const url = URL.createObjectURL(blob), file = new File([blob], 'mr-svale-serata.png', {type: 'image/png'}), canShare = !!(navigator.canShare && navigator.canShare({files: [file]}));
+  openSheet(`<h3>📸 Cartolina della serata</h3><img class="postcard" id="pcImg" src="${url}" alt="Cartolina della serata"><p style="margin-top:10px"><small>Tieni premuto sull'immagine per salvarla, oppure:</small></p>
+    <div class="acts">${canShare ? '<button class="btn pri" id="pcShare">Condividi</button>' : ''}<a class="btn ${canShare ? '' : 'pri'}" id="pcSave" href="${url}" download="mr-svale-serata.png" style="text-align:center;text-decoration:none;display:grid;place-items:center">Salva</a><button class="btn" id="pcOk">Chiudi</button></div>`, sh => {
+    sh.querySelector('#pcOk').onclick = () => { closeSheet(); setTimeout(() => URL.revokeObjectURL(url), 1000) };
+    const b = sh.querySelector('#pcShare'); if (b) b.onclick = () => navigator.share({files: [file], title: 'La serata di Mr. Svale'}).catch(() => {}) }) }
+
+/* ================= STORICO ================= */
+const WIN = {civ: ['civ', 'Civili'], imp: ['imp', 'Impostori'], ms: ['ms', 'Mr. Svale']};
+function vHist(){
+  const cur = night(), list = HIST.slice().reverse();
+  app.innerHTML = `<section class="screen">
+    <div class="bar"><button class="iconbtn" id="hBack" aria-label="Indietro">←</button><h2>Storico</h2><span class="cnt">${HIST.length}</span></div>
+    ${list.length ? list.map(h => { const dt = new Date(h.at).toLocaleString('it-IT', {weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'}), w = WIN[h.win] || WIN.civ;
+      return `<article class="panel hcard" data-id="${esc(h.id)}"><div class="hhead"><span class="hdate">${esc(dt)}${h.night === cur ? ' · <b>stasera</b>' : ''}</span><button class="hdel" data-del="${esc(h.id)}" aria-label="Cancella questa partita">🗑️</button></div>
+        <div class="hwin ${w[0]}">Vince: ${w[1]}${h.win === 'ms' ? ' 🎩' : ''}</div>
+        <div class="hpair"><span class="c">${esc(h.civ)}</span><span class="i">${esc(h.inf)}</span></div>
+        <div class="hps">${h.ps.map(p => `<span class="${h.roles[p.id]}" title="${esc(p.name)}"><span class="e">${fc(p)}</span>${esc(p.name)}${h.gain[p.id] ? ` <u>+${h.gain[p.id]}</u>` : ''}</span>`).join('')}</div></article>` }).join('') : '<p class="empty">Nessuna partita finita, per ora.<br>Qui trovi tutte quelle giocate su questo telefono.</p>'}
+    </section>`;
+  $('#hBack').onclick = () => go('home');
+  app.onclick = async e => { const b = e.target.closest('[data-del]'); if (!b || UI.view !== 'hist') return; const h = HIST.find(x => x.id === b.dataset.del); if (!h) return;
+    if (await ask('Cancellare questa partita?', `${h.civ} / ${h.inf}: spariscono anche i suoi punti e trofei.`, 'Cancella')) { HIST = HIST.filter(x => x.id !== h.id); saveH(); toast('Partita cancellata'); render() } };
+}
+
 function optSheet(){ openSheet(`<h3>Opzioni</h3>
   <div class="fld"><b>Tema</b><div class="seg" id="oSkin">${SKINS.map(k => `<button data-v="${k}" class="${S.skin === k ? 'on' : ''}">${{pop: 'Pop', notte: 'Notte', natale: 'Natale'}[k]}</button>`).join('')}</div></div>
   <label class="fld tog"><b>Audio</b><input type="checkbox" id="oSnd" ${S.sound ? 'checked' : ''}></label>
@@ -509,32 +651,58 @@ function vPlayers(){
   const ed = UI.edit ? P.find(p => p.id === UI.edit) : null;
   const nextEmo = () => EMO.find(e => !P.some(p => p.emo === e)) || pick(EMO);
   let emo = ed ? ed.emo : nextEmo();
+  if (UI.phFor !== (UI.edit || 'new')) { UI.phFor = UI.edit || 'new'; UI.newPh = undefined }
+  const curPh = () => UI.newPh !== undefined ? UI.newPh : ed ? PH[ed.id] || null : null;
+  const phBtn = () => { const u = curPh(); return u ? `<img src="${esc(u)}" alt="La tua foto">` : '📷' };
+  const all = PEOPLE.slice().sort((a, b) => a.name.localeCompare(b.name)), pos = id => P.findIndex(p => p.id === id);
   app.innerHTML = `<section class="screen">
     <div class="bar"><button class="iconbtn" id="pBack" aria-label="Indietro">←</button><h2>Giocatori</h2><span class="cnt">${P.length}</span></div>
-    <form class="addrow" id="pForm" autocomplete="off"><input class="inp emo" id="pEmo" value="${esc(emo)}" aria-label="Emoji" inputmode="text" autocomplete="off"><input class="inp" id="pName" placeholder="Nome" maxlength="12" value="${ed ? esc(ed.name) : ''}" aria-label="Nome" autocomplete="off" autocapitalize="characters" enterkeyhint="done"><button class="btn pri" aria-label="${ed ? 'Salva' : 'Aggiungi'}">${ed ? '✓' : '＋'}</button></form>
+    <div class="panel"><h3>${ed ? 'Modifica ' + esc(ed.name) : 'Nuovo giocatore'}</h3><div class="stack" style="margin:0">
+    <form class="addrow" id="pForm" autocomplete="off"><button type="button" class="phbtn" id="pPh" aria-label="Scatta una foto">${phBtn()}</button><input class="inp emo" id="pEmo" value="${esc(emo)}" aria-label="Emoji" inputmode="text" autocomplete="off"><input class="inp" id="pName" placeholder="Nome" maxlength="12" value="${ed ? esc(ed.name) : esc(UI.draft || '')}" aria-label="Nome" autocomplete="off" autocapitalize="characters" enterkeyhint="done"><button class="btn pri" aria-label="${ed ? 'Salva' : 'Aggiungi'}">${ed ? '✓' : '＋'}</button></form>
+    <input type="file" id="pFile" accept="image/*" capture="user" hidden>
+    <div class="phline"><small>📷 Scatta un selfie: diventa un ritaglio di giornale.</small><button type="button" class="linky" id="pPhX" ${curPh() ? '' : 'hidden'}>Togli la foto</button></div>
     <div class="emos" id="pEmos">${EMO.slice(0, 12).map(e => `<button type="button" class="${e === emo ? 'on' : ''}" aria-label="Emoji ${e}">${e}</button>`).join('')}</div>
-    ${P.length ? `<ol class="plist">${P.map((p, i) => `<li class="prow" data-id="${p.id}"><span class="e">${esc(p.emo)}</span><b>${esc(p.name)}</b><button data-a="up" ${i ? '' : 'disabled'} aria-label="Sposta su">↑</button><button data-a="dn" ${i < P.length - 1 ? '' : 'disabled'} aria-label="Sposta giù">↓</button><button data-a="ed" aria-label="Modifica">✏️</button><button data-a="rm" aria-label="Rimuovi">✕</button></li>`).join('')}</ol>` : '<p class="empty">Aggiungi chi gioca, nell\'ordine in cui siete seduti.<br>Minimo 3, massimo 20.</p>'}
+    ${ed ? '<button type="button" class="linky" id="pEdX" style="justify-self:start">Annulla modifica</button>' : ''}</div></div>
+    ${all.length ? `<div class="panel"><h3>I tuoi giocatori · ${all.length}</h3><p style="margin:-4px 0 10px"><small>Tocca chi gioca stasera. 🗑️ lo cancella per sempre.</small></p><div class="roster" id="pRoster">${all.map(x => { const k = pos(x.id); return `<span class="rch ${k >= 0 ? 'on' : ''}"><button class="radd" data-add="${x.id}" aria-pressed="${k >= 0}">${k >= 0 ? `<i class="no">${k + 1}</i>` : ''}<span class="e">${fc(x)}</span>${esc(x.name)}</button><button class="rdel" data-forget="${x.id}" aria-label="Cancella ${esc(x.name)}">🗑️</button></span>` }).join('')}</div></div>` : ''}
+    ${P.length ? `<div class="panel"><div class="ordhead"><h3>Ordine di gioco · ${P.length}</h3><button class="btn" id="pMix" ${P.length < 2 ? 'disabled' : ''}>🎲 Mescola</button></div><p style="margin:-4px 0 10px"><small>Come siete seduti: il telefono gira in quest'ordine. Tocca un nome per modificarlo.</small></p><ol class="plist">${P.map((p, i) => `<li class="prow" data-id="${p.id}"><i class="no">${i + 1}</i><span class="e">${fc(p)}</span><button class="pn" data-a="ed" aria-label="Modifica ${esc(p.name)}">${esc(p.name)}</button><button data-a="up" ${i ? '' : 'disabled'} aria-label="Sposta su">↑</button><button data-a="dn" ${i < P.length - 1 ? '' : 'disabled'} aria-label="Sposta giù">↓</button><button data-a="rm" aria-label="Togli dalla partita">✕</button></li>`).join('')}</ol></div>` : '<p class="empty">Crea o scegli chi gioca.<br>Minimo 3, massimo 20.</p>'}
     <div class="foot"><button class="btn pri big" id="pNext" ${P.length < 3 ? 'disabled' : ''}>${P.length < 3 ? 'Minimo 3 giocatori' : 'Avanti'}</button></div></section>`;
-  const eIn = $('#pEmo'), nIn = $('#pName');
+  const eIn = $('#pEmo'), nIn = $('#pName'), fIn = $('#pFile');
   const setEmo = e => { emo = e; eIn.value = e; app.querySelectorAll('#pEmos button').forEach(b => b.classList.toggle('on', b.textContent === e)) };
+  const paintPh = () => { $('#pPh').innerHTML = phBtn(); $('#pPhX').hidden = !curPh() };
+  nIn.oninput = () => { if (!ed) UI.draft = nIn.value };
   eIn.onfocus = () => eIn.select();
   eIn.oninput = () => { const g = one(eIn.value.trim()).filter(isEmoji).pop(); if (g) setEmo(g); else eIn.value = emo };
   $('#pEmos').onclick = e => { const b = e.target.closest('button'); if (b) setEmo(b.textContent) };
+  $('#pPh').onclick = () => { fIn.value = ''; fIn.click() };
+  fIn.onchange = async () => { const f = fIn.files && fIn.files[0]; if (!f) return; $('#pPh').innerHTML = '⏳';
+    try { UI.newPh = await halftone(f); SFX.pop() } catch (e) { toast('Questa foto non si apre, riprova') } paintPh() };
+  $('#pPhX').onclick = () => { UI.newPh = null; paintPh() };
   $('#pForm').onsubmit = e => { e.preventDefault();
     const name = nIn.value.trim().replace(/\s+/g, ' ').toUpperCase().slice(0, 12);
     if (!name) { nIn.focus(); return toast('Scrivi un nome') }
     if (!isEmoji(emo)) return toast('Scegli una sola emoji');
     if (P.some(p => p.name === name && p.id !== UI.edit)) return toast('C\'è già ' + name + '!');
-    if (ed) { ed.name = name; ed.emo = emo; UI.edit = null }
-    else { if (P.length >= 20) return toast('Massimo 20 giocatori'); P.push({id: uid(), name, emo}) }
+    let p;
+    if (ed) { ed.name = name; ed.emo = emo; p = ed; UI.edit = null }
+    else { if (P.length >= 20) return toast('Massimo 20 giocatori'); const old = PEOPLE.find(x => x.name === name && !P.some(q => q.id === x.id)); p = {id: old ? old.id : uid(), name, emo}; P.push(p) }
+    if (UI.newPh !== undefined) { if (UI.newPh) PH[p.id] = UI.newPh; else delete PH[p.id]; savePH() }
+    UI.newPh = undefined; UI.phFor = null; UI.draft = ''; remember(p);
     saveP(); SFX.pop(); render(); if (!ed) $('#pName').focus() };
   const list = app.querySelector('.plist');
   if (list) list.onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('.prow').dataset.id, i = P.findIndex(p => p.id === id), a = b.dataset.a;
+    if (a === 'ed') { UI.edit = id; saveP(); render(); scrollTo(0, 0); return }
     if (a === 'up' && i > 0) [P[i - 1], P[i]] = [P[i], P[i - 1]];
     if (a === 'dn' && i < P.length - 1) [P[i + 1], P[i]] = [P[i], P[i + 1]];
     if (a === 'rm') { P.splice(i, 1); if (UI.edit === id) UI.edit = null }
     if (a === 'ed') UI.edit = id;
     saveP(); render() };
+  const ro = $('#pRoster');
+  if (ro) ro.onclick = async e => { const ad = e.target.closest('[data-add]'), fg = e.target.closest('[data-forget]');
+    if (ad) { const id = ad.dataset.add, k = pos(id); if (k >= 0) { P.splice(k, 1); if (UI.edit === id) UI.edit = null; saveP(); render(); return }
+      if (P.length >= 20) return toast('Massimo 20 giocatori'); const x = PEOPLE.find(q => q.id === id); if (!x || P.some(q => q.name === x.name)) return toast('C\'è già ' + (x ? x.name : '') + '!'); const p = {id: x.id, name: x.name, emo: x.emo}; P.push(p); remember(p); saveP(); SFX.pop(); render() }
+    if (fg) { const x = PEOPLE.find(q => q.id === fg.dataset.forget); if (x && await ask(`Cancellare ${x.name}?`, 'Sparisce dai tuoi giocatori, foto compresa. Le partite nello storico restano.', 'Cancella')) { PEOPLE = PEOPLE.filter(q => q.id !== x.id); P = P.filter(q => q.id !== x.id); if (UI.edit === x.id) UI.edit = null; delete PH[x.id]; savePeople(); savePH(); saveP(); render() } } };
+  const mix = $('#pMix'); if (mix) mix.onclick = () => { shuffle(P); saveP(); SFX.turn(); render() };
+  const ex = $('#pEdX'); if (ex) ex.onclick = () => { UI.edit = null; render() };
   $('#pBack').onclick = () => { UI.edit = null; go('home') };
   $('#pNext').onclick = () => { UI.edit = null; go('setup') };
 }
@@ -621,7 +789,7 @@ function vGame(){
 function secretHTML(id){ const r = G.roles[id]; if (r === 'm') { const c = G.set.hint && CATS.find(x => x.id === G.cat); return `${HAT}<b class="word" style="--ws:2rem">Sei MR. SVALE</b><p>Non hai la parola: ascolta e bluffa!</p>${c ? `<span class="mhint"><small>Indizio</small>${esc(c.emoji)} ${esc(c.id === 'gruppo' ? 'Una parola del gruppo' : c.name)}</span>` : ''}` } const w = r === 'c' ? G.civ : G.inf, l = w.length; return `<small>La tua parola</small><b class="word" style="--ws:${l <= 7 ? 3.1 : l <= 10 ? 2.4 : l <= 14 ? 1.9 : 1.55}rem">${esc(w)}</b>` }
 function cardScreen(id, onSeen){
   const p = pOf(id);
-  app.innerHTML = `<section class="screen cardscr"><div class="who">${esc(p.emo)} ${esc(p.name)}</div>
+  app.innerHTML = `<section class="screen cardscr"><div class="who">${fc(p)} ${esc(p.name)}</div>
     <div class="hold" id="hold" role="button" tabindex="0" aria-label="Tieni premuto per vedere"><div class="front"><i>👆</i><b>Tieni premuto<br>per vedere</b><small>Solo tu! Copri lo schermo con l'altra mano.</small></div><div class="secret" id="secret"></div></div>
     <div class="foot"><button class="btn pri big" id="seen" disabled>Ho visto ✓</button></div></section>`;
   const el = $('#hold'), sec = $('#secret'), btn = $('#seen'); let down = false, t0 = 0, acc = 0, iv = 0;
@@ -638,7 +806,7 @@ function cardScreen(id, onSeen){
 }
 function vDeal(){
   const id = G.ps[G.di].id, p = pOf(id);
-  if (UI.priv !== 'card') return cover({color: COV[G.di % COV.length], prog: `Parola ${G.di + 1} di ${G.ps.length}`, label: 'Passa il telefono a', emo: p.emo, name: p.name, ok: 'Sono io 👋', onOk: () => { ac(); UI.priv = 'card'; render() }});
+  if (UI.priv !== 'card') return cover({color: COV[G.di % COV.length], prog: `Parola ${G.di + 1} di ${G.ps.length}`, label: 'Passa il telefono a', emo: p.emo, fc: fc(p), name: p.name, ok: 'Sono io 👋', onOk: () => { ac(); UI.priv = 'card'; render() }});
   cardScreen(id, () => { UI.priv = 'pass'; G.di++; if (G.di >= G.ps.length) G.phase = 'ready'; saveG(); vibrate(40); render() });
 }
 function vReady(){ cover({color: '#ffd23f', label: 'Tutti hanno la parola!', emo: '📱', name: 'AL CENTRO', sub: 'Appoggia il telefono in mezzo al tavolo: dirà a chi tocca.', ok: 'Via agli indizi!', onOk: () => { ac(); startRound(); render() } }) }
@@ -654,15 +822,15 @@ function vTable(){
   const clue = G.phase === 'clues', n = G.ps.length, cur = clue ? G.co[G.ci] : null, cp = cur ? pOf(cur) : null, nx = clue && G.co[G.ci + 1] ? pOf(G.co[G.ci + 1]) : null;
   const s = n <= 6 ? 56 : n <= 10 ? 48 : n <= 14 ? 40 : 33, lab = n <= 10;
   const seats = G.ps.map((p, i) => { const dead = !G.alive.includes(p.id), done = clue && G.co.indexOf(p.id) > -1 && G.co.indexOf(p.id) < G.ci;
-    return `<div class="seat ${dead ? 'dead' : ''} ${p.id === cur ? 'cur' : ''} ${done ? 'done' : ''}" style="--a:${(i / n * 360).toFixed(1)}deg"><i>${dead ? '👻' : esc(p.emo)}</i>${lab ? `<em>${esc(p.name)}</em>` : ''}</div>` }).join('');
+    return `<div class="seat ${dead ? 'dead' : ''} ${p.id === cur ? 'cur' : ''} ${done ? 'done' : ''}" style="--a:${(i / n * 360).toFixed(1)}deg"><i>${dead && !PH[p.id] ? '👻' : fc(p)}</i>${lab ? `<em>${esc(p.name)}</em>` : ''}</div>` }).join('');
   const C = 2 * Math.PI * 46;
   app.innerHTML = `<section class="screen">
     <div class="gbar"><button class="iconbtn" id="gMenu" aria-label="Menu">☰</button><div class="phases"><span class="${clue ? 'on' : ''}">Indizi</span><span class="${clue ? '' : 'on'}">Discussione</span><span>Voto</span></div><span class="round">Giro ${G.round}</span></div>
     <h2 class="phase">${clue ? 'Indizi' : 'Discussione'}</h2>${clue && G.dare != null && DARES[G.dare] ? `<div class="dare"><b>${DARES[G.dare][0]} Sfida del giro: ${esc(DARES[G.dare][1])}</b><small>${esc(DARES[G.dare][2])}</small></div>` : ''}
     <div class="tablewrap" id="tw" style="--s:${s}px">${seats}
       <div class="center" id="ctr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/>${G.t ? `<circle class="prog" id="ring" cx="50" cy="50" r="46" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="0"/>` : ''}</svg>
-        <div class="cin">${clue ? `<span class="e">${esc(cp.emo)}</span><b>${esc(cp.name)}</b>` : '<span class="e">💬</span>'}${G.t ? `<span class="t ${clue ? '' : 'big'}" id="tnum"></span>` : (clue ? '' : '<b>Parlate!</b>')}</div></div></div>
-    <p class="hint">${clue ? `Tocca a <b>${esc(cp.name)}</b>: di' UNA parola che descrive la tua.<small>${nx ? 'Poi: ' + esc(nx.emo) + ' ' + esc(nx.name) : 'Ultimo indizio del giro'}</small>` : 'Chi sta bluffando?<small>Quando siete pronti, si vota.</small>'}</p>
+        <div class="cin">${clue ? `<span class="e">${fc(cp)}</span><b>${esc(cp.name)}</b>` : '<span class="e">💬</span>'}${G.t ? `<span class="t ${clue ? '' : 'big'}" id="tnum"></span>` : (clue ? '' : '<b>Parlate!</b>')}</div></div></div>
+    <p class="hint">${clue ? `Tocca a <b>${esc(cp.name)}</b>: di' UNA parola che descrive la tua.<small>${nx ? 'Poi: ' + fc(nx) + ' ' + esc(nx.name) : 'Ultimo indizio del giro'}</small>` : 'Chi sta bluffando?<small>Quando siete pronti, si vota.</small>'}</p>
     <div class="foot"><button class="btn pri big" id="gNext">${clue ? 'Avanti' : 'Vai al voto'}</button></div></section>`;
   const tw = $('#tw'), fit = () => tw.style.setProperty('--r', (tw.clientWidth / 2 - s / 2 - (lab ? 9 : 2)) + 'px'); fit(); UI.fit = fit;
   UI.timerOn = !!G.t; paintTimer();
@@ -700,16 +868,16 @@ function gameMenu(){ UI.paused = true; const canUndo = !!G.undo && ['clues', 'di
       if (m === 'forgot') forgotSheet();
       if (m === 'undo') { if (await ask('Annullare l\'ultima eliminazione?', 'Si torna al voto, come se non fosse successo niente.', 'Annulla eliminazione', 'No')) { G = JSON.parse(G.undo); saveG(); UI.priv = 'pass'; toast('Eliminazione annullata'); render() } }
       if (m === 'quit') { if (await ask('Terminare la partita?', 'Nessun punto assegnato per questa mano.', 'Termina', 'No')) { G = null; saveG(); go('home') } } }) }
-function forgotSheet(){ openSheet(`<h3>Chi ha dimenticato la parola?</h3><div class="pgrid">${G.ps.map(p => `<button class="pbtn" data-id="${p.id}"><span class="e">${esc(p.emo)}</span><b>${esc(p.name)}</b></button>`).join('')}</div><div class="acts"><button class="btn" id="fNo">Nessuno</button></div>`, sh => {
+function forgotSheet(){ openSheet(`<h3>Chi ha dimenticato la parola?</h3><div class="pgrid">${G.ps.map(p => `<button class="pbtn" data-id="${p.id}"><span class="e">${fc(p)}</span><b>${esc(p.name)}</b></button>`).join('')}</div><div class="acts"><button class="btn" id="fNo">Nessuno</button></div>`, sh => {
   sh.querySelector('#fNo').onclick = closeSheet;
   sh.querySelector('.pgrid').onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; closeSheet(); UI.forgot = b.dataset.id; UI.fstep = 'pass'; render() } }) }
 function vForgot(){ const p = pOf(UI.forgot);
-  if (UI.fstep !== 'card') return cover({color: '#c9a6ff', label: 'Passa il telefono a', emo: p.emo, name: p.name, sub: 'Rivede solo la sua parola.', ok: 'Sono io 👋', alt: 'Annulla', onOk: () => { UI.fstep = 'card'; render() }, onAlt: () => { UI.forgot = null; render() }});
+  if (UI.fstep !== 'card') return cover({color: '#c9a6ff', label: 'Passa il telefono a', emo: p.emo, fc: fc(p), name: p.name, sub: 'Rivede solo la sua parola.', ok: 'Sono io 👋', alt: 'Annulla', onOk: () => { UI.fstep = 'card'; render() }, onAlt: () => { UI.forgot = null; render() }});
   cardScreen(UI.forgot, () => { UI.forgot = null; UI.priv = 'pass'; render() }) }
 
 /* ---------- voto ---------- */
 function startVote(cands, tb){ G.phase = 'vote'; G.t = null; G.v = {mode: G.set.vote, c: cands.slice(), tb, vi: 0, votes: [], step: 'pick'}; saveG(); UI.priv = 'pass'; UI.sel = null; SFX.turn(); vibrate(60); render() }
-const pbtn = (p, on) => `<button class="pbtn ${on ? 'on' : ''}" data-id="${p.id}"><span class="e">${esc(p.emo)}</span><b>${esc(p.name)}</b></button>`;
+const pbtn = (p, on) => `<button class="pbtn ${on ? 'on' : ''}" data-id="${p.id}"><span class="e">${fc(p)}</span><b>${esc(p.name)}</b></button>`;
 const voteBar = t => `<div class="gbar"><button class="iconbtn" id="gMenu" aria-label="Menu">☰</button><div class="phases"><span>Indizi</span><span>Discussione</span><span class="on">Voto</span></div><span class="round">Giro ${G.round}</span></div><h2 class="phase">${t}</h2>`;
 function vVote(){ const v = G.v; if (v.mode === 'secret') return v.step === 'reveal' ? vTally() : vSecret();
   app.innerHTML = `<section class="screen">${voteBar(v.tb ? 'Spareggio' : 'Voto')}
@@ -727,20 +895,20 @@ function tieSheet(){ const sel = new Set();
     sh.querySelector('#tOk').onclick = () => { closeSheet(); startVote(G.v.c.filter(id => sel.has(id)), 1) } }) }
 async function drawLots(c){ const id = pick(c); SFX.drum(12); await overlay('<div class="cele"><div class="big">🎲</div><div class="k">SORTEGGIO</div><div class="sub">Decide la sorte…</div></div>', 1700); eliminate(id) }
 function vSecret(){ const v = G.v, id = G.alive[v.vi], p = pOf(id);
-  if (UI.priv !== 'pick') return cover({color: COV[(v.vi + 2) % COV.length], prog: `Voto ${v.vi + 1} di ${G.alive.length}${v.tb ? ' · spareggio' : ''}`, label: v.vi ? 'Passa il telefono a' : 'Voto segreto: tocca a', emo: p.emo, name: p.name, sub: 'Vota senza farti vedere.', ok: 'Sono io 👋', onOk: () => { ac(); UI.priv = 'pick'; UI.sel = null; render() }});
+  if (UI.priv !== 'pick') return cover({color: COV[(v.vi + 2) % COV.length], prog: `Voto ${v.vi + 1} di ${G.alive.length}${v.tb ? ' · spareggio' : ''}`, label: v.vi ? 'Passa il telefono a' : 'Voto segreto: tocca a', emo: p.emo, fc: fc(p), name: p.name, sub: 'Vota senza farti vedere.', ok: 'Sono io 👋', onOk: () => { ac(); UI.priv = 'pick'; UI.sel = null; render() }});
   const opts = v.c.filter(x => x !== id);
-  app.innerHTML = `<section class="screen"><div class="who" style="text-align:center">${esc(p.emo)} ${esc(p.name)}</div><h2 class="phase">Chi elimini?</h2>
+  app.innerHTML = `<section class="screen"><div class="who" style="text-align:center">${fc(p)} ${esc(p.name)}</div><h2 class="phase">Chi elimini?</h2>
     <div class="pgrid" id="vGrid">${opts.map(x => pbtn(pOf(x), UI.sel === x)).join('')}</div>
     <div class="foot"><button class="btn pri big" id="vOk" ${UI.sel ? '' : 'disabled'}>Conferma voto</button></div></section>`;
   $('#vGrid').onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; UI.sel = b.dataset.id; SFX.pop(); render() };
-  $('#vOk').onclick = () => { v.votes.push(UI.sel); v.vi++; UI.sel = null; UI.priv = 'pass'; if (v.vi >= G.alive.length) { v.step = 'reveal'; v.votes = shuffle(v.votes) } saveG(); vibrate(40); render() };
+  $('#vOk').onclick = () => { (G.vlog || (G.vlog = [])).push([G.round, id, UI.sel]); v.votes.push(UI.sel); v.vi++; UI.sel = null; UI.priv = 'pass'; if (v.vi >= G.alive.length) { v.step = 'reveal'; v.votes = shuffle(v.votes) } saveG(); vibrate(40); render() };
 }
 function vTally(){ const v = G.v; let shown = UI.tallyDone === G.id + ':' + G.round + ':' + v.tb ? v.votes.length : 0, started = shown > 0;
   const count = k => { const m = {}; v.c.forEach(id => m[id] = 0); v.votes.slice(0, k).forEach(id => m[id]++); return m };
   const draw = () => { const m = count(shown), fin = shown >= v.votes.length, mx = Math.max(...Object.values(count(v.votes.length))), tops = v.c.filter(id => count(v.votes.length)[id] === mx);
     app.innerHTML = `<section class="screen">${voteBar(v.tb ? 'Spareggio' : 'I voti')}
       <p class="hint">${!started ? 'Tutti hanno votato. Telefono al centro!' : fin ? (tops.length > 1 ? 'PARI MERITO! ⚖️' : `Il più votato è ${esc(pOf(tops[0]).name)}`) : 'Un voto per…'}</p>
-      <div class="tally">${v.c.map(id => { const p = pOf(id); return `<div class="trow ${fin && tops.includes(id) ? 'top' : ''}" data-id="${id}"><span class="e">${esc(p.emo)}</span><b>${esc(p.name)}</b><span class="dots">${'<i></i>'.repeat(m[id])}</span></div>` }).join('')}</div>
+      <div class="tally">${v.c.map(id => { const p = pOf(id); return `<div class="trow ${fin && tops.includes(id) ? 'top' : ''}" data-id="${id}"><span class="e">${fc(p)}</span><b>${esc(p.name)}</b><span class="dots">${'<i></i>'.repeat(m[id])}</span></div>` }).join('')}</div>
       <div class="foot"><button class="btn pri big" id="tGo" ${started && !fin ? 'disabled' : ''}>${!started ? 'Svela i voti 🥁' : !fin ? '…' : tops.length > 1 ? (v.tb ? '🎲 Sorteggio' : 'Spareggio') : 'Avanti'}</button></div></section>`;
     $('#gMenu').onclick = gameMenu;
     $('#tGo').onclick = () => { if (!started) { started = true; ac(); SFX.drum(8); step() } else if (fin) { tops.length > 1 ? (v.tb ? drawLots(tops) : startVote(tops, 1)) : eliminate(tops[0]) } } };
@@ -752,7 +920,8 @@ function vTally(){ const v = G.v; let shown = UI.tallyDone === G.id + ':' + G.ro
 /* ---------- eliminazione e svelamento ---------- */
 function eliminate(id){
   const snap = JSON.parse(JSON.stringify(G)); snap.undo = null; snap.phase = 'vote'; snap.t = null; snap.v = {mode: G.set.vote, c: G.alive.slice(), tb: 0, vi: 0, votes: [], step: 'pick'};
-  G.undo = JSON.stringify(snap);
+  snap.vlog = (G.vlog || []).filter(x => x[0] !== G.round);   // si rivota il giro da capo
+  G.undo = JSON.stringify(snap); G.outAt = Object.assign({}, G.outAt, {[id]: G.round});
   G.alive = G.alive.filter(x => x !== id); G.out.push(id); G.phase = 'elim'; G.t = null; G.e = {id, step: G.set.revealRole ? 'show' : 'ppass'};
   saveG(); UI.priv = 'pass'; render();
 }
@@ -762,7 +931,7 @@ function vElim(){ const e = G.e, p = pOf(e.id), r = G.roles[e.id];
   if (e.step === 'done' || (e.step === 'wrong' && UI.priv !== 'in')) return afterElim();
   if (e.step === 'show') {
     app.innerHTML = `<section class="screen reveal"><h2 class="phase" id="rvT">Il più votato è…</h2>
-      <div class="rvcard drum" id="rvC"><div class="e">${esc(p.emo)}</div><b>${esc(p.name)}</b></div><div id="rvR" style="min-height:70px;display:grid;place-items:center"></div><div id="rvM"></div>
+      <div class="rvcard drum" id="rvC"><div class="e">${fc(p)}</div><b>${esc(p.name)}</b></div><div id="rvR" style="min-height:70px;display:grid;place-items:center"></div><div id="rvM"></div>
       <div class="foot"><button class="btn pri big" id="rvN" hidden>${r === 'm' ? 'Ultima possibilità 🎩' : 'Avanti'}</button></div></section>`;
     let st = 0;
     const s1 = () => { if (st >= 1) return; st = 1; const c = $('#rvC'); c.classList.remove('drum'); c.classList.add('out'); c.insertAdjacentHTML('beforeend', '<div class="stamp">ELIMINATO</div>'); $('#rvT').textContent = 'Fuori!'; SFX.stamp(); vibrate([120, 60, 200]) };
@@ -802,25 +971,26 @@ function afterElim(){
 function endGame(win, msId){
   G.phase = 'end'; G.win = win; G.msw = msId || null; G.t = null; G.undo = null; G.gain = {};
   for (const p of G.ps) { const r = G.roles[p.id]; G.gain[p.id] = win === 'civ' ? (r === 'c' ? 2 : 0) : win === 'imp' ? (r === 'i' ? 10 : r === 'm' ? 6 : 0) : (p.id === msId ? 8 : 0) }
-  const sc = LS.get('scores', {}); for (const p of G.ps) { const s = sc[p.id] || (sc[p.id] = {n: p.name, e: p.emo, p: 0}); s.n = p.name; s.e = p.emo; s.p += G.gain[p.id] } LS.set('scores', sc);
+  if (!HIST.some(h => h.id === G.id)) { HIST.push({id: G.id, at: Date.now(), night: night(), ps: G.ps.map(({id, name, emo}) => ({id, name, emo})), roles: G.roles, civ: G.civ, inf: G.inf, cat: G.cat, win, msw: G.msw, gain: G.gain, out: G.out, outAt: G.outAt || {}, rounds: G.round, vlog: G.vlog || []}); saveH() }
   saveG(); UI.celebrate = true; render();
 }
 function vEnd(){
-  const w = G.win, ms = w === 'ms' ? pOf(G.msw) : null, sc = LS.get('scores', {});
+  const w = G.win, ms = w === 'ms' ? pOf(G.msw) : null;
   const head = w === 'civ' ? 'Vincono i CIVILI! 🎉' : w === 'imp' ? 'Vincono gli IMPOSTORI! 🕵️' : `${esc(ms.name)} ha indovinato!`;
   const sub = w === 'civ' ? 'Impostori smascherati, parola al sicuro.' : w === 'imp' ? 'Hanno bluffato fino in fondo.' : 'Mr. Svale vince da solo. Giù il cappello! 🎩';
-  const rank = G.ps.map(p => sc[p.id] || {n: p.name, e: p.emo, p: 0}).sort((a, b) => b.p - a.p);
   app.innerHTML = `<section class="screen end">
     ${w === 'ms' ? `<div class="endface"><img src="svale.webp" alt="">${HAT}</div>` : ''}
     <div class="winner ${w}">${head}<small>${sub}</small></div>
     <div class="pairbox"><div class="c"><small>Civili</small><b>${esc(G.civ)}</b></div><div class="i"><small>Infiltrati</small><b>${esc(G.inf)}</b></div></div>
-    <div class="panel"><h3>Chi era chi</h3><div class="rl">${G.ps.map(p => { const r = G.roles[p.id]; return `<div class="${r} ${G.alive.includes(p.id) ? '' : 'dead'}"><span class="e">${G.alive.includes(p.id) ? esc(p.emo) : '👻'}</span><b>${esc(p.name)}</b><span class="ro">${r === 'm' ? '🎩 ' : ''}${ROLE[r]}</span><span class="pt">${G.gain[p.id] ? '+' + G.gain[p.id] : '·'}</span></div>` }).join('')}</div></div>
-    <div class="panel"><h3>Classifica della serata</h3><div class="rank">${rank.map((r, i) => `<div><i>${i + 1}°</i><span>${esc(r.e)}</span><b>${esc(r.n)}</b><u>${r.p}</u></div>`).join('')}</div></div>
+    <div class="panel"><h3>Chi era chi</h3><div class="rl">${G.ps.map(p => { const r = G.roles[p.id]; return `<div class="${r} ${G.alive.includes(p.id) ? '' : 'dead'}"><span class="e">${G.alive.includes(p.id) || PH[p.id] ? fc(p) : '👻'}</span><b>${esc(p.name)}</b><span class="ro">${r === 'm' ? '🎩 ' : ''}${ROLE[r]}</span><span class="pt">${G.gain[p.id] ? '+' + G.gain[p.id] : '·'}</span></div>` }).join('')}</div></div>
+    <div class="panel"><h3>Classifica della serata</h3>${rankRows()}</div>
+    <div class="panel"><h3>Trofei della serata</h3>${trophyHTML()}<button class="btn" id="eCard" style="width:100%;margin-top:14px">📸 Cartolina della serata</button></div>
     <div class="foot"><button class="btn pri big" id="eAgain">Rivincita</button><button class="btn" id="eNew">Nuovi giocatori</button></div></section>`;
   $('#eAgain').onclick = () => { ac(); P = G.ps.map(p => ({...p})); saveP(); newGame() };
   $('#eNew').onclick = () => { G = null; saveG(); go('players') };
+  $('#eCard').onclick = cardSheet;
   if (UI.celebrate) { UI.celebrate = false;
-    if (w === 'ms') { SFX.tada(); vibrate([100, 60, 100, 60, 400]); confetti(420); later(() => confetti(300), 1100); later(() => confetti(300), 2300); overlay(`<div class="cele"><div class="endface" style="width:min(46vw,200px)"><img src="svale.webp" alt="">${HAT}</div><div class="k">TA-DAAA!</div><div class="sub">${esc(ms.name)} ha indovinato la parola!</div></div>`, 4200) }
+    if (w === 'ms') { SFX.tada(); vibrate([100, 60, 100, 60, 400]); confetti(420); later(() => confetti(300), 1100); later(() => confetti(300), 2300); overlay(`<div class="cele"><div class="endface" style="width:min(46vw,200px)">${PH[ms.id] ? `<img src="${esc(PH[ms.id])}" alt="" style="border-radius:50%;border:5px solid #141414">` : '<img src="svale.webp" alt="">'}${HAT}</div><div class="k">TA-DAAA!</div><div class="sub">${esc(ms.name)} ha indovinato la parola!</div></div>`, 4200) }
     else if (w === 'civ') { SFX.fanfare(); vibrate([100, 60, 300]); confetti(220) }
     else { SFX.evil(); vibrate([300, 80, 300]); confetti(160) } }
 }
@@ -833,7 +1003,7 @@ try { history.replaceState({mrs: 0}, ''); history.pushState({mrs: 1}, '') } catc
 addEventListener('popstate', () => { try { history.pushState({mrs: 1}, '') } catch (e) {} hideAll();
   if (!$('#modal').hidden) return closeSheet();
   if (UI.view === 'game' && G) { if (UI.forgot) UI.forgot = null; if (UI.priv !== 'pass') { UI.priv = 'pass'; UI.sel = null; render() } return }   // mai una carta scoperta dopo "indietro"
-  if (UI.view === 'setup') return go('players'); if (UI.view === 'players') return go('home') });
+  if (UI.view === 'setup') return go('players'); if (UI.view === 'players' || UI.view === 'hist') return go('home') });
 let wl = null;
 async function wake(on){ try { if (on && !wl && navigator.wakeLock && !document.hidden) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => wl = null) } else if (!on && wl) { const w = wl; wl = null; await w.release() } } catch (e) { wl = null } }
 
