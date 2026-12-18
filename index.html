@@ -330,6 +330,46 @@ details.more[open] summary::after{content:"－"}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #updBar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%) rotate(-1deg);z-index:95;background:var(--gold);color:#141414;border:3px solid #141414;border-radius:16px;padding:12px 18px;font:800 .9rem var(--disp);box-shadow:5px 5px 0 #141414;width:max-content;max-width:92vw}
 @media(min-width:700px){body{background-size:22px 22px}.modal{place-items:center}}
+/* ===== Giocatori: figurine ===== */
+.foot{background:linear-gradient(to bottom,transparent,var(--felt) 40%);padding-top:22px;margin-top:auto}
+.phint{color:var(--mute);font-weight:500;margin-top:-6px}.phint b{color:var(--on)}
+.pgal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 12px}
+.pcard{position:relative;transform:rotate(var(--r,0deg));transition:transform .15s}
+.pick,.pnew{width:100%;display:grid;justify-items:center;gap:6px;padding:12px 6px 10px;border-radius:20px;background:var(--paper);color:var(--ink);border:3px solid var(--k);box-shadow:4px 4px 0 var(--k)}
+.pick:active,.pnew:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--k)}
+.pcard .pface{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:38px;line-height:1;background:var(--paper2);border:2.5px solid var(--k);overflow:hidden}
+.pface img.ph{width:100%;height:100%;border:0;vertical-align:top}
+.pcard b{font:800 .74rem var(--disp);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard.on{transform:rotate(var(--r,0deg)) translateY(-3px)}
+.pcard.on .pick{background:var(--gold);color:#141414;border-color:#141414;box-shadow:5px 5px 0 var(--k)}
+.pcard:not(.on) .pick{opacity:.72}.pcard:not(.on):not(.pnew) .pface{filter:grayscale(.6)}
+.pno{position:absolute;top:-10px;left:-8px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#141414;color:#fff;font:900 .85rem var(--disp);font-style:normal;border:2.5px solid #fff;box-shadow:2px 2px 0 rgba(0,0,0,.35);animation:zoom .3s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none}
+.pedit{position:absolute;top:-8px;right:-8px;width:36px;height:36px;border-radius:50%;background:var(--paper);border:2.5px solid var(--k);box-shadow:2px 2px 0 var(--k);font-size:.9rem;display:grid;place-items:center}
+.pnew{background:transparent;border-style:dashed;box-shadow:none;color:var(--on);min-height:100%}
+.pnew .pface{background:var(--red);color:#fff;font:900 2rem var(--disp);border-color:var(--k);box-shadow:3px 3px 0 var(--k)}
+.ring{padding:14px}
+.ordhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.ordhead h3{margin:0}.ordhead .btn{min-height:40px;padding:4px 12px;font-size:.88rem}
+.order{display:flex;flex-wrap:wrap;gap:12px 10px;touch-action:none;user-select:none;-webkit-user-select:none}
+.oit{position:relative;cursor:grab;touch-action:none}
+.oit .pface{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:var(--paper2);border:2.5px solid var(--k);box-shadow:3px 3px 0 var(--k);overflow:hidden}
+.oit .pno{width:24px;height:24px;font-size:.7rem;top:-8px;left:-6px}
+.oit.drag{z-index:5;cursor:grabbing}.oit.drag .pface{box-shadow:6px 6px 0 var(--k);background:var(--gold)}
+.ohint{display:block;margin-top:12px}
+.psheet{display:grid;gap:12px;justify-items:center;text-align:center}
+.psheet h3{margin:0}
+.okpill{font-weight:700;font-size:.85rem;background:var(--c4);color:#141414;border:2px solid #141414;border-radius:99px;padding:3px 12px;margin-top:-4px;animation:zoom .3s cubic-bezier(.2,1.6,.4,1) both}
+.bigface{position:relative;width:132px;height:132px;border-radius:50%;border:4px solid var(--k);background:#f4ecda;box-shadow:6px 6px 0 var(--k);display:grid;place-items:center;overflow:visible;padding:0}
+.bigface img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.bigface .bfe{font-size:72px;line-height:1}
+.bigface .cam{position:absolute;right:-6px;bottom:-2px;width:46px;height:46px;border-radius:50%;background:var(--red);border:3px solid var(--k);display:grid;place-items:center;font-size:22px;box-shadow:3px 3px 0 var(--k)}
+.bigface.busy{animation:tremble .15s linear infinite}
+.bfh{margin-top:-4px}
+.pname{text-align:center;font:800 1.3rem var(--disp);max-width:320px}
+.emorow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;width:100%;align-items:center}
+.emorow .inp.emo{min-height:52px;font-size:26px;padding:0}
+.emorow .emos{flex-wrap:nowrap;overflow-x:auto;padding:4px 4px 8px;scrollbar-width:none}
+.emorow .emos button{flex:none}
+.psheet .acts{width:100%}
 </style>
 </head>
 <body data-skin="pop">
@@ -345,7 +385,7 @@ details.more[open] summary::after{content:"－"}
 <script src="words.js"></script>
 <script>
 {
-const VERSION = "2026.12.18.1945";
+const VERSION = "2026.12.18.2000";
 const CACHE = "mrsvale-v1";
 const CORE = ["./", "index.html", "words.js", "svale.webp", "volto2.webp", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
 const $ = s => document.querySelector(s);
@@ -493,7 +533,7 @@ const SFX = {
   sad(){ [392, 370, 349, 330].forEach((f, i) => tone(f, i < 3 ? .3 : .8, {type: 'triangle', v: .13, at: i * .3})) }
 };
 function vibrate(p){ if (!S.vib) return; try { navigator.vibrate && navigator.vibrate(p) } catch (e) {} }
-function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; $('#toasts').append(t); setTimeout(() => t.remove(), 3600) }
+function toast(msg){ $('#toasts').querySelectorAll('.toast').forEach((o, i, l) => { if (i < l.length - 1) o.remove() }); const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; $('#toasts').append(t); setTimeout(() => t.remove(), 3600) }
 
 /* ---------- coriandoli ---------- */
 const cv = $('#fx'), cx = cv.getContext('2d'); let parts = [], raf = 0;
@@ -648,64 +688,70 @@ function optSheet(){ openSheet(`<h3>Opzioni</h3>
 
 /* ================= GIOCATORI ================= */
 function vPlayers(){
-  const ed = UI.edit ? P.find(p => p.id === UI.edit) : null;
-  const nextEmo = () => EMO.find(e => !P.some(p => p.emo === e)) || pick(EMO);
-  let emo = ed ? ed.emo : nextEmo();
-  if (UI.phFor !== (UI.edit || 'new')) { UI.phFor = UI.edit || 'new'; UI.newPh = undefined }
-  const curPh = () => UI.newPh !== undefined ? UI.newPh : ed ? PH[ed.id] || null : null;
-  const phBtn = () => { const u = curPh(); return u ? `<img src="${esc(u)}" alt="La tua foto">` : '📷' };
-  const all = PEOPLE.slice().sort((a, b) => a.name.localeCompare(b.name)), pos = id => P.findIndex(p => p.id === id);
-  app.innerHTML = `<section class="screen">
-    <div class="bar"><button class="iconbtn" id="pBack" aria-label="Indietro">←</button><h2>Giocatori</h2><span class="cnt">${P.length}</span></div>
-    <div class="panel"><h3>${ed ? 'Modifica ' + esc(ed.name) : 'Nuovo giocatore'}</h3><div class="stack" style="margin:0">
-    <form class="addrow" id="pForm" autocomplete="off"><button type="button" class="phbtn" id="pPh" aria-label="Scatta una foto">${phBtn()}</button><input class="inp emo" id="pEmo" value="${esc(emo)}" aria-label="Emoji" inputmode="text" autocomplete="off"><input class="inp" id="pName" placeholder="Nome" maxlength="12" value="${ed ? esc(ed.name) : esc(UI.draft || '')}" aria-label="Nome" autocomplete="off" autocapitalize="characters" enterkeyhint="done"><button class="btn pri" aria-label="${ed ? 'Salva' : 'Aggiungi'}">${ed ? '✓' : '＋'}</button></form>
-    <input type="file" id="pFile" accept="image/*" capture="user" hidden>
-    <div class="phline"><small>📷 Scatta un selfie: diventa un ritaglio di giornale.</small><button type="button" class="linky" id="pPhX" ${curPh() ? '' : 'hidden'}>Togli la foto</button></div>
-    <div class="emos" id="pEmos">${EMO.slice(0, 12).map(e => `<button type="button" class="${e === emo ? 'on' : ''}" aria-label="Emoji ${e}">${e}</button>`).join('')}</div>
-    ${ed ? '<button type="button" class="linky" id="pEdX" style="justify-self:start">Annulla modifica</button>' : ''}</div></div>
-    ${all.length ? `<div class="panel"><h3>I tuoi giocatori · ${all.length}</h3><p style="margin:-4px 0 10px"><small>Tocca chi gioca stasera. 🗑️ lo cancella per sempre.</small></p><div class="roster" id="pRoster">${all.map(x => { const k = pos(x.id); return `<span class="rch ${k >= 0 ? 'on' : ''}"><button class="radd" data-add="${x.id}" aria-pressed="${k >= 0}">${k >= 0 ? `<i class="no">${k + 1}</i>` : ''}<span class="e">${fc(x)}</span>${esc(x.name)}</button><button class="rdel" data-forget="${x.id}" aria-label="Cancella ${esc(x.name)}">🗑️</button></span>` }).join('')}</div></div>` : ''}
-    ${P.length ? `<div class="panel"><div class="ordhead"><h3>Ordine di gioco · ${P.length}</h3><button class="btn" id="pMix" ${P.length < 2 ? 'disabled' : ''}>🎲 Mescola</button></div><p style="margin:-4px 0 10px"><small>Come siete seduti: il telefono gira in quest'ordine. Tocca un nome per modificarlo.</small></p><ol class="plist">${P.map((p, i) => `<li class="prow" data-id="${p.id}"><i class="no">${i + 1}</i><span class="e">${fc(p)}</span><button class="pn" data-a="ed" aria-label="Modifica ${esc(p.name)}">${esc(p.name)}</button><button data-a="up" ${i ? '' : 'disabled'} aria-label="Sposta su">↑</button><button data-a="dn" ${i < P.length - 1 ? '' : 'disabled'} aria-label="Sposta giù">↓</button><button data-a="rm" aria-label="Togli dalla partita">✕</button></li>`).join('')}</ol></div>` : '<p class="empty">Crea o scegli chi gioca.<br>Minimo 3, massimo 20.</p>'}
-    <div class="foot"><button class="btn pri big" id="pNext" ${P.length < 3 ? 'disabled' : ''}>${P.length < 3 ? 'Minimo 3 giocatori' : 'Avanti'}</button></div></section>`;
-  const eIn = $('#pEmo'), nIn = $('#pName'), fIn = $('#pFile');
-  const setEmo = e => { emo = e; eIn.value = e; app.querySelectorAll('#pEmos button').forEach(b => b.classList.toggle('on', b.textContent === e)) };
-  const paintPh = () => { $('#pPh').innerHTML = phBtn(); $('#pPhX').hidden = !curPh() };
-  nIn.oninput = () => { if (!ed) UI.draft = nIn.value };
-  eIn.onfocus = () => eIn.select();
-  eIn.oninput = () => { const g = one(eIn.value.trim()).filter(isEmoji).pop(); if (g) setEmo(g); else eIn.value = emo };
-  $('#pEmos').onclick = e => { const b = e.target.closest('button'); if (b) setEmo(b.textContent) };
-  $('#pPh').onclick = () => { fIn.value = ''; fIn.click() };
-  fIn.onchange = async () => { const f = fIn.files && fIn.files[0]; if (!f) return; $('#pPh').innerHTML = '⏳';
-    try { UI.newPh = await halftone(f); SFX.pop() } catch (e) { toast('Questa foto non si apre, riprova') } paintPh() };
-  $('#pPhX').onclick = () => { UI.newPh = null; paintPh() };
-  $('#pForm').onsubmit = e => { e.preventDefault();
-    const name = nIn.value.trim().replace(/\s+/g, ' ').toUpperCase().slice(0, 12);
-    if (!name) { nIn.focus(); return toast('Scrivi un nome') }
-    if (!isEmoji(emo)) return toast('Scegli una sola emoji');
-    if (P.some(p => p.name === name && p.id !== UI.edit)) return toast('C\'è già ' + name + '!');
-    let p;
-    if (ed) { ed.name = name; ed.emo = emo; p = ed; UI.edit = null }
-    else { if (P.length >= 20) return toast('Massimo 20 giocatori'); const old = PEOPLE.find(x => x.name === name && !P.some(q => q.id === x.id)); p = {id: old ? old.id : uid(), name, emo}; P.push(p) }
-    if (UI.newPh !== undefined) { if (UI.newPh) PH[p.id] = UI.newPh; else delete PH[p.id]; savePH() }
-    UI.newPh = undefined; UI.phFor = null; UI.draft = ''; remember(p);
-    saveP(); SFX.pop(); render(); if (!ed) $('#pName').focus() };
-  const list = app.querySelector('.plist');
-  if (list) list.onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('.prow').dataset.id, i = P.findIndex(p => p.id === id), a = b.dataset.a;
-    if (a === 'ed') { UI.edit = id; saveP(); render(); scrollTo(0, 0); return }
-    if (a === 'up' && i > 0) [P[i - 1], P[i]] = [P[i], P[i - 1]];
-    if (a === 'dn' && i < P.length - 1) [P[i + 1], P[i]] = [P[i], P[i + 1]];
-    if (a === 'rm') { P.splice(i, 1); if (UI.edit === id) UI.edit = null }
-    if (a === 'ed') UI.edit = id;
+  const all = PEOPLE.slice().sort((a, b) => a.name.localeCompare(b.name)), pos = id => P.findIndex(p => p.id === id), n = P.length;
+  app.innerHTML = `<section class="screen pscr">
+    <div class="bar"><button class="iconbtn" id="pBack" aria-label="Indietro">←</button><h2>Chi gioca?</h2><span class="cnt">${n}/20</span></div>
+    <p class="phint">${all.length ? 'Tocca i giocatori <b>nell\'ordine in cui siete seduti</b>.' : 'Crea i giocatori della serata: restano salvati per le prossime volte.'}</p>
+    <div class="pgal" id="pGal">${all.map(x => { const k = pos(x.id); return `<div class="pcard ${k >= 0 ? 'on' : ''}" style="--r:${((x.id.charCodeAt(0) + x.id.charCodeAt(1)) % 5 - 2) * .8}deg">
+        <button class="pick" data-pick="${x.id}" aria-pressed="${k >= 0}" aria-label="${esc(x.name)}"><span class="pface">${fc(x)}</span><b>${esc(x.name)}</b></button>
+        ${k >= 0 ? `<i class="pno">${k + 1}</i>` : ''}<button class="pedit" data-edit="${x.id}" aria-label="Modifica ${esc(x.name)}">✏️</button></div>` }).join('')}
+      <button class="pcard pnew" id="pNewBtn"><span class="pface">＋</span><b>Nuovo</b></button></div>
+    ${n >= 2 ? `<div class="panel ring"><div class="ordhead"><h3>Giro del telefono</h3><button class="btn" id="pMix">🎲 Mescola</button></div>
+      <div class="order" id="pOrd">${P.map((p, i) => `<div class="oit" data-ord="${p.id}"><span class="pface">${fc(p)}</span><i class="pno">${i + 1}</i></div>`).join('')}</div>
+      <small class="ohint">Trascina una faccia per cambiare posto.</small></div>` : ''}
+    <div class="foot"><button class="btn pri big" id="pNext" ${n < 3 ? 'disabled' : ''}>${n < 3 ? (n ? `Ancora ${3 - n} e si parte` : 'Scegli almeno 3 giocatori') : `Gioca in ${n} →`}</button></div></section>`;
+  $('#pBack').onclick = () => go('home');
+  $('#pNext').onclick = () => go('setup');
+  $('#pNewBtn').onclick = () => playerSheet(null);
+  $('#pGal').onclick = e => { const ed = e.target.closest('[data-edit]'); if (ed) return playerSheet(ed.dataset.edit);
+    const b = e.target.closest('[data-pick]'); if (!b) return; const id = b.dataset.pick, k = pos(id);
+    if (k >= 0) P.splice(k, 1); else { if (P.length >= 20) return toast('Massimo 20 giocatori'); const x = PEOPLE.find(q => q.id === id); P.push({id: x.id, name: x.name, emo: x.emo}); remember(x); SFX.pop(); vibrate(15) }
     saveP(); render() };
-  const ro = $('#pRoster');
-  if (ro) ro.onclick = async e => { const ad = e.target.closest('[data-add]'), fg = e.target.closest('[data-forget]');
-    if (ad) { const id = ad.dataset.add, k = pos(id); if (k >= 0) { P.splice(k, 1); if (UI.edit === id) UI.edit = null; saveP(); render(); return }
-      if (P.length >= 20) return toast('Massimo 20 giocatori'); const x = PEOPLE.find(q => q.id === id); if (!x || P.some(q => q.name === x.name)) return toast('C\'è già ' + (x ? x.name : '') + '!'); const p = {id: x.id, name: x.name, emo: x.emo}; P.push(p); remember(p); saveP(); SFX.pop(); render() }
-    if (fg) { const x = PEOPLE.find(q => q.id === fg.dataset.forget); if (x && await ask(`Cancellare ${x.name}?`, 'Sparisce dai tuoi giocatori, foto compresa. Le partite nello storico restano.', 'Cancella')) { PEOPLE = PEOPLE.filter(q => q.id !== x.id); P = P.filter(q => q.id !== x.id); if (UI.edit === x.id) UI.edit = null; delete PH[x.id]; savePeople(); savePH(); saveP(); render() } } };
   const mix = $('#pMix'); if (mix) mix.onclick = () => { shuffle(P); saveP(); SFX.turn(); render() };
-  const ex = $('#pEdX'); if (ex) ex.onclick = () => { UI.edit = null; render() };
-  $('#pBack').onclick = () => { UI.edit = null; go('home') };
-  $('#pNext').onclick = () => { UI.edit = null; go('setup') };
+  const ord = $('#pOrd'); if (ord) dragOrder(ord);
 }
+/* riordino trascinando le facce (anche su più righe) */
+function dragOrder(box){ let it = null, ox = 0, oy = 0;
+  box.addEventListener('pointerdown', e => { const t = e.target.closest('.oit'); if (!t) return; e.preventDefault(); it = t; ox = e.clientX; oy = e.clientY; it.classList.add('drag'); try { box.setPointerCapture(e.pointerId) } catch (x) {} });
+  box.addEventListener('pointermove', e => { if (!it) return; it.style.transform = `translate(${e.clientX - ox}px,${e.clientY - oy}px) scale(1.15)`;
+    let best = null, bd = 1e9; for (const o of box.querySelectorAll('.oit')) { if (o === it) continue; const r = o.getBoundingClientRect(), d = Math.hypot(r.left + r.width / 2 - e.clientX, r.top + r.height / 2 - e.clientY); if (d < bd) { bd = d; best = o } }
+    if (best && bd < 40) { const r0 = it.getBoundingClientRect(), after = [...box.children].indexOf(best) > [...box.children].indexOf(it); box.insertBefore(it, after ? best.nextSibling : best); const r1 = it.getBoundingClientRect(); ox += r1.left - r0.left; oy += r1.top - r0.top; it.style.transform = `translate(${e.clientX - ox}px,${e.clientY - oy}px) scale(1.15)`; vibrate(8) } });
+  const end = () => { if (!it) return; it = null; const ids = [...box.querySelectorAll('.oit')].map(o => o.dataset.ord); P = ids.map(id => P.find(p => p.id === id)).filter(Boolean); saveP(); render() };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end) }
+/* creare o modificare un giocatore: selfie grande, nome, emoji di riserva */
+function playerSheet(id){
+  const ed = id ? PEOPLE.find(x => x.id === id) : null; let emo = ed ? ed.emo : (EMO.find(e => !PEOPLE.some(p => p.emo === e)) || pick(EMO)), ph = ed ? PH[ed.id] || null : null, added = 0;
+  const draw = () => openSheet(`<form id="pForm" class="psheet" autocomplete="off">
+      <h3>${ed ? 'Modifica giocatore' : 'Nuovo giocatore'}</h3>${!ed && added ? `<span class="okpill">✓ ${esc(UI.lastAdded)} è in partita · ${P.length} in tutto</span>` : ''}
+      <button type="button" class="bigface" id="pPh" aria-label="Scatta una foto">${ph ? `<img src="${esc(ph)}" alt="">` : `<span class="bfe">${esc(emo)}</span>`}<span class="cam">📷</span></button>
+      <small class="bfh">${ph ? '<button type="button" class="linky" id="pPhX">Togli la foto</button>' : 'Tocca per un selfie stile giornale'}</small>
+      <input type="file" id="pFile" accept="image/*" capture="user" hidden>
+      <input class="inp pname" id="pName" placeholder="Nome" maxlength="12" value="${ed ? esc(ed.name) : ''}" aria-label="Nome" autocomplete="off" autocapitalize="characters" enterkeyhint="done">
+      <div class="emorow"><input class="inp emo" id="pEmo" value="${esc(emo)}" aria-label="Emoji" inputmode="text" autocomplete="off"><div class="emos" id="pEmos">${EMO.map(e => `<button type="button" class="${e === emo ? 'on' : ''}" aria-label="Emoji ${e}">${e}</button>`).join('')}</div></div>
+      <div class="acts">${ed ? '<button type="button" class="btn" id="pDel">🗑️ Cancella</button>' : `<button type="button" class="btn" id="pDone">${added ? 'Fatto' : 'Chiudi'}</button>`}<button class="btn pri">${ed ? 'Salva' : 'Aggiungi'}</button></div></form>`, sh => {
+    const nIn = sh.querySelector('#pName'), eIn = sh.querySelector('#pEmo'), fIn = sh.querySelector('#pFile');
+    const setEmo = e => { emo = e; eIn.value = e; sh.querySelectorAll('#pEmos button').forEach(b => b.classList.toggle('on', b.textContent === e)); const f = sh.querySelector('.bfe'); if (f) f.textContent = e };
+    eIn.onfocus = () => eIn.select();
+    eIn.oninput = () => { const g = one(eIn.value.trim()).filter(isEmoji).pop(); if (g) setEmo(g); else eIn.value = emo };
+    sh.querySelector('#pEmos').onclick = e => { const b = e.target.closest('button'); if (b) setEmo(b.textContent) };
+    sh.querySelector('#pPh').onclick = () => { fIn.value = ''; fIn.click() };
+    fIn.onchange = async () => { const f = fIn.files && fIn.files[0]; if (!f) return; const keep = nIn.value; sh.querySelector('#pPh').classList.add('busy');
+      try { ph = await halftone(f); SFX.pop() } catch (e) { toast('Questa foto non si apre, riprova') } draw(); $('#pName').value = keep };
+    const x = sh.querySelector('#pPhX'); if (x) x.onclick = () => { const keep = nIn.value; ph = null; draw(); $('#pName').value = keep };
+    const dn = sh.querySelector('#pDone'); if (dn) dn.onclick = () => { closeSheet(); render() };
+    const dl = sh.querySelector('#pDel'); if (dl) dl.onclick = async () => { if (await ask(`Cancellare ${ed.name}?`, 'Sparisce dai tuoi giocatori, foto compresa. Le partite nello storico restano.', 'Cancella')) { PEOPLE = PEOPLE.filter(q => q.id !== ed.id); P = P.filter(q => q.id !== ed.id); delete PH[ed.id]; savePeople(); savePH(); saveP(); render() } else draw() };
+    sh.querySelector('#pForm').onsubmit = e => { e.preventDefault();
+      const name = nIn.value.trim().replace(/\s+/g, ' ').toUpperCase().slice(0, 12);
+      if (!name) { nIn.focus(); return toast('Scrivi un nome') }
+      if (!isEmoji(emo)) return toast('Scegli una sola emoji');
+      if (PEOPLE.some(p => p.name === name && (!ed || p.id !== ed.id))) return toast('C\'è già ' + name + '!');
+      const pid = ed ? ed.id : uid(); if (ph) PH[pid] = ph; else delete PH[pid]; savePH();
+      remember({id: pid, name, emo});
+      if (ed) { const q = P.find(p => p.id === pid); if (q) { q.name = name; q.emo = emo } saveP(); closeSheet(); SFX.pop(); return render() }
+      if (P.length < 20) P.push({id: pid, name, emo}); saveP(); SFX.pop(); added++; UI.lastAdded = name;
+      ph = null; emo = EMO.find(e => !PEOPLE.some(p => p.emo === e)) || pick(EMO); render(); draw(); $('#pName').focus() };
+    if (!ed) setTimeout(() => { try { nIn.focus() } catch (e) {} }, 50) });
+  draw() }
 
 /* ================= IMPOSTAZIONI PARTITA ================= */
 const seg = (id, opts, cur) => `<div class="seg" id="${id}">${opts.map(([v, l]) => `<button data-v="${v}" class="${String(cur) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
